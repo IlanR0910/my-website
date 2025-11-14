@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ilan • CS2 • Still Loading</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #070b1b;
+      --border: #1a2138;
+      --text: #e5ecff;
+      --muted: #9ca7c8;
+      --accent: #00ff9c;   /* crosshair green */
+      --accent2: #ffbf00;  /* gold (like medals/coins) */
+      --danger: #ff3b6b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(0,255,156,0.12), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(255,191,0,0.10), transparent 55%),
+        #050816;
+      color: var(--text);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      border-bottom: 1px solid #101426;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 0%, rgba(255,191,0,0.6), transparent 55%),
+                  radial-gradient(circle at 90% 100%, rgba(0,255,156,0.7), transparent 55%),
+                  #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(0,255,156,0.8);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .title-block p {
+      margin: 2px 0 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 4px 0;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      header { flex-wrap: wrap; }
+      nav { margin-left: 0; }
+    }
+
+    .panel {
+      background: radial-gradient(circle at 0 0, rgba(0,255,156,0.08), transparent 55%),
+                  radial-gradient(circle at 100% 0, rgba(255,191,0,0.07), transparent 55%),
+                  var(--panel);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px 16px 18px 16px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+    }
+
+    .panel h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel h2 span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0,255,156,0.9);
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #dde5ff;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.95);
+      color: var(--muted);
+    }
+
+    .tag.green {
+      border-color: rgba(0,255,156,0.5);
+      color: var(--accent);
+    }
+
+    .tag.gold {
+      border-color: rgba(255,191,0,0.6);
+      color: var(--accent2);
+    }
+
+    .steam-bio-box {
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed #1f2937;
+      background: rgba(15,23,42,0.93);
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(0,255,156,0.9);
+    }
+
+    .copy-btn {
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,1);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .side-list {
+      font-size: 13px;
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0 4px 0;
+    }
+
+    .side-list li {
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed #111827;
+    }
+
+    .side-label {
+      color: var(--muted);
+    }
+
+    .side-value {
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+      padding: 10px 0 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo">IL</div>
+      <div class="title-block">
+        <h1>ilan • CS2 • Still Here</h1>
+        <p>16 · Iraqi background · born & living in Sweden</p>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Steam bio -->
+      <section class="panel">
+        <h2><span class="dot"></span> Steam Bio</h2>
+        <p>
+          This is the text you can paste straight into your Steam profile.
+        </p>
+        <div id="bio" class="steam-bio-box">
+16, Iraqi by background, born and living in Sweden.
+Recently started CS2. Still learning, still messing up, still trying not to let it get to me too much.
+
+Some days I play just to feel something different.
+Some days I’m quiet because life feels a little heavier than I expected it to at this age.
+I know I’m not good yet, in the game or sometimes even at handling my own head.
+But I show up anyway. That has to count for something.
+
+I don’t flame. I don’t ego. I don’t pretend.
+I just queue, try to aim better than yesterday, breathe through the tilt, and keep going.
+Even if I’m tired. Even if I feel off. Even if it’s slow progress.
+
+If you’re here to chill, you’ll fit in with me.
+If you’re here to scream or judge, I’ve got nothing for you.
+I’m just trying to be a little better than I was last match, last day, last week.
+
+Life’s not easy. The game’s not easy.
+But I’m still here.
+        </div>
+        <div class="status-row">
+          <div class="status-light">
+            <span class="status-dot"></span>
+            <span>Status: <strong>Queueing IRL & in CS2</strong></span>
+          </div>
+          <button class="copy-btn" onclick="copyBio()">Copy bio</button>
+        </div>
+      </section>
+
+      <!-- Right: quick info -->
+      <aside class="panel">
+        <h2><span class="dot"></span> Quick Info</h2>
+        <ul class="side-list">
+          <li>
+            <span class="side-label">Game</span>
+            <span class="side-value">CS2 (new player)</span>
+          </li>
+          <li>
+            <span class="side-label">Playstyle</span>
+            <span class="side-value">Chill / no flame</span>
+          </li>
+          <li>
+            <span class="side-label">Mood</span>
+            <span class="side-value">Smiling, but tired sometimes</span>
+          </li>
+          <li>
+            <span class="side-label">Goal</span>
+            <span class="side-value">Aim better than yesterday</span>
+          </li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag green">No ego</span>
+          <span class="tag green">No screaming</span>
+          <span class="tag gold">Learning CS2</span>
+          <span class="tag">Tilting? Breathe & reset</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      Built for one player: you. Still loading…  █████░░░░
+    </div>
+  </div>
+
+  <script>
+    function copyBio() {
+      const bio = document.getElementById('bio').innerText;
+      navigator.clipboard.writeText(bio).then(() => {
+        alert("Copied your Steam bio. Paste it into your profile on Steam.");
+      }).catch(() => {
+        alert("If copying failed, just select the text manually and copy it.");
+      });
+    }
+  </script>
+</body>
+</html>

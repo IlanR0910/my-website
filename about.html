@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ilan • About Me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #070b1b;
+      --border: #1a2138;
+      --text: #e5ecff;
+      --muted: #9ca7c8;
+      --accent: #00ff9c;
+      --accent2: #ffbf00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 5% 0%, rgba(0,255,156,0.13), transparent 55%),
+        radial-gradient(circle at 95% 0%, rgba(255,191,0,0.10), transparent 55%),
+        #050816;
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .shell { max-width: 960px; margin: 0 auto; padding: 20px; }
+    header {
+      border-bottom: 1px solid #101426;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 0%, rgba(255,191,0,0.6), transparent 55%),
+                  radial-gradient(circle at 90% 100%, rgba(0,255,156,0.7), transparent 55%),
+                  #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .title-block h1 { margin: 0; font-size: 20px; }
+    .title-block p { margin: 2px 0 0 0; font-size: 13px; color: var(--muted); }
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      padding: 4px 0;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.2s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .panel {
+      background: var(--panel);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #dde5ff;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    ul {
+      font-size: 14px;
+      color: #dde5ff;
+      padding-left: 18px;
+    }
+    .small-title {
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+      padding: 10px 0 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo">IL</div>
+      <div class="title-block">
+        <h1>About Me</h1>
+        <p>More than just a CS2 bot.</p>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="small-title">who i am</div>
+        <h2>16 · Iraqi by background · born & living in Sweden</h2>
+        <p>
+          I’m a 16-year-old who smiles a lot, jokes a lot, and most days manages to hold it together.
+          I’m Iraqi by background, born and living in Sweden, caught between a few worlds and trying
+          to figure out where I actually fit.
+        </p>
+        <p>
+          I recently got into CS2. I’m still new, still messing up, still getting killed in ways
+          I probably should’ve seen coming. I know I’m not good yet — in the game or at handling 
+          everything in my own head — but I queue up anyway. That has to count for something.
+        </p>
+        <p>
+          I don’t flame. I don’t ego. I don’t pretend to be better than I am.
+          I’m just trying to be a bit better than last match, last day, last week.
+        </p>
+      </section>
+
+      <aside class="panel">
+        <div class="small-title">vibe check</div>
+        <h2>How I play / how I feel</h2>
+        <ul>
+          <li>Plays CS2 to feel something different, not just to win.</li>
+          <li>Has days where life feels heavier than it should at 16.</li>
+          <li>Tries to stay chill in game: no screaming, no ego.</li>
+          <li>Knows he’s “shit at it” right now, but isn’t giving up.</li>
+          <li>Believes showing up — even tired, even off — still matters.</li>
+        </ul>
+        <p class="muted">
+          If you queue with me and you’re here to chill, you’ll fit in.
+          If you’re here to scream or judge, I’ve got nothing for you.
+        </p>
+      </aside>
+    </div>
+
+    <div class="footer">
+      If you’re reading this, we both survived another round.
+    </div>
+  </div>
+</body>
+</html>
